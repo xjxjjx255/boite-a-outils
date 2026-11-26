@@ -284,6 +284,7 @@ console.log(convertirnotes(14));
 console.log(convertirnotes(12));
 console.log(convertirnotes(10)); 
 console.log(convertirnotes(7)); 
+
 function aide (){
     console.log("=== FONCTIONS DISPONIBLES ===");
     console.log("convertirCelsiusEnFahrenheit(celsius) — Convertit °C en °F");
@@ -292,3 +293,29 @@ function aide (){
     console.log("jouerFizzBuzz(limite) -> jouer a fizz de 1 a limite")
     console.log("aide() affiche ce menu d aide")
 }
+
+
+function estPair(n) { return n % 2 === 0; }
+function valeurAbsolue(n) { return n < 0 ? -n : n; }
+function celsiusEnFahrenheit(c) { return c * 9/5 + 32; }
+function fahrenheitEnCelsius(f) { return (f - 32) * 5/9; }
+
+const estNegatif = n => n < 0 ;
+const carre = n => n* n;
+const cube = n => n * n * n;
+const pour = (partie, total) => (partie / total) * 100;
+const initialiser = prenom => prenom[0].toUpperCase()
+
+console.log("--- Tests fonctions refactorisees ---");
+console.log(estPair(3))
+console.log(valeurAbsolue(3))
+console.log(celsiusEnFahrenheit(23))
+console.log(fahrenheitEnCelsius(25))
+
+console.log("--- Tests nouvelles fonctions ---");
+console.log(estNegatif(6))
+console.log(carre(2))
+console.log(cube(6))
+console.log(pour(15,60))
+console.log(initialiser("clara"))
+console.log(initialiser("lucas"))
