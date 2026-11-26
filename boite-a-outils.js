@@ -319,3 +319,152 @@ console.log(cube(6))
 console.log(pour(15,60))
 console.log(initialiser("clara"))
 console.log(initialiser("lucas"))
+
+let joueurs = [
+    { nom: "Lucas", points: 80, niveau: 2 },
+    { nom: "Clara", points: 150, niveau: 5 },
+    { nom: "Emma", points: 200, niveau: 8 },
+    { nom: "Hugo", points: 60, niveau: 1 },
+    { nom: "Julie", points: 120, niveau: 4 }
+];
+for(let joui of joueurs){
+    
+    if (joui.points > 100){
+        console.log(joui.nom, joui.points)
+    }
+    if(joui.niveau >= 5){
+        console.log(joui.nom,joui.niveau)
+    }
+
+}
+function calculerMoyenne(notes) {
+  let somme = 0;
+  for (let i = 0; i < notes.length; i++) {
+    somme += notes[i];
+  }
+  return somme / notes.length;
+}
+
+// AVANT : trouverMaximum avec for classique
+function trouverMaximum(nombres) {
+  let max = nombres[0];
+  for (let i = 1; i < nombres.length; i++) {
+    if (nombres[i] > max) {
+      max = nombres[i];
+    }
+  }
+  return max;
+}
+
+// AVANT : compterOccurrences avec for classique
+function compterOccurrences(tableau, valeur) {
+  let compteur = 0;
+  for (let i = 0; i < tableau.length; i++) {
+    if (tableau[i] === valeur) {
+      compteur++;
+    }
+  }
+  return compteur;
+}
+const afficherTableauFormate = (tableau, titre) => {
+  const largeur = 22;  // Largeur interieure de la boite
+  const bordureH = "─".repeat(largeur);
+
+  // Centrer le titre
+  const espaces = largeur - titre.length;
+  const gauche = Math.floor(espaces / 2);
+  const titreCentre = " ".repeat(gauche) + titre + " ".repeat(largeur - gauche - titre.length);
+
+  console.log(`┌${bordureH}┐`);
+  console.log(`│${titreCentre}│`);
+  console.log(`├${bordureH}┤`);
+
+  // Afficher chaque element avec son numero
+  tableau.forEach((element, index) => {
+    const ligne = `${index + 1}. ${element}`;
+    console.log(`│ ${ligne.padEnd(largeur - 1)}│`);
+  });
+
+  console.log(`└${bordureH}┘`);
+  console.log(`(${tableau.length} elements)`);
+};
+
+// === Tests ===
+console.log("--- Tests fonctions refactorisees ---");
+console.log(calculerMoyenne([12, 15, 8, 17, 14]));  // → 13.2
+console.log(trouverMaximum([3, 7, 2, 9, 1]));       // → 9
+console.log(compterOccurrences([1, 2, 3, 2, 1, 2], 2));  // → 3
+
+console.log("\n--- Test afficherTableauFormate ---");
+afficherTableauFormate(["HTML", "CSS", "JavaScript"], "Mes competences");
+// ┌──────────────────────┐
+// │   Mes competences    │
+// ├──────────────────────┤
+// │ 1. HTML              │
+// │ 2. CSS               │
+// │ 3. JavaScript        │
+// └──────────────────────┘
+// (3 elements)
+
+afficherTableauFormate(["Pomme", "Banane", "Cerise", "Kiwi", "Mangue"], "Fruits");
+
+
+const doublerValeurs = tableau => tableau.map(n => n * 2);
+
+
+const extraireNoms = personnes => personnes.map(p => `${p.prenom} ${p.nom}`);
+
+
+const formaterPrix = tableau => tableau.map(p => `${p.toFixed(2)} EUR`);
+
+
+
+const garderPositifs = tableau => tableau.filter(n => n > 0);
+
+const filtrerParCritere = (personnes, ageMinimum) => {
+  return personnes.filter(p => p.age >= ageMinimum);
+};
+
+const nomsDesMajeurs = personnes => personnes
+  .filter(p => p.age >= 18)
+  .map(p => p.prenom);
+
+  const nombres = [5, -3, 8, -1, 12, 0, -7, 3];
+const personnes = [
+  { nom: "Dupont", prenom: "Clara", age: 25 },
+  { nom: "Martin", prenom: "Lucas", age: 17 },
+  { nom: "Durand", prenom: "Emma", age: 30 },
+  { nom: "Petit", prenom: "Leo", age: 15 },
+  { nom: "Robert", prenom: "Julie", age: 22 }
+];
+const prixBruts = [9.999, 45.5, 120, 3.1, 79.995];
+
+console.log("--- Tests .map() ---");
+console.log(doublerValeurs(nombres));
+// → [10, -6, 16, -2, 24, 0, -14, 6]
+
+console.log(extraireNoms(personnes));
+// → ["Clara Dupont", "Lucas Martin", "Emma Durand", "Leo Petit", "Julie Robert"]
+
+console.log(formaterPrix(prixBruts));
+// → ["10.00 EUR", "45.50 EUR", "120.00 EUR", "3.10 EUR", "80.00 EUR"]
+
+console.log("--- Tests .filter() ---");
+console.log(garderPositifs(nombres));
+// → [5, 8, 12, 3]
+
+console.log(filtrerParCritere(personnes, 18));
+// → [{ nom: "Dupont", ... }, { nom: "Durand", ... }, { nom: "Robert", ... }]
+
+console.log(filtrerParCritere(personnes, 25));
+// → [{ nom: "Dupont", ... }, { nom: "Durand", ... }]
+
+console.log("--- Tests chainage ---");
+console.log(nomsDesMajeurs(personnes));
+// → ["Clara", "Emma", "Julie"]
+
+// Verification : les tableaux originaux n'ont pas change
+console.log("--- Verification immutabilite ---");
+console.log(nombres);
+// → [5, -3, 8, -1, 12, 0, -7, 3] ✅
+console.log(personnes[0]);
