@@ -468,3 +468,241 @@ console.log("--- Verification immutabilite ---");
 console.log(nombres);
 // → [5, -3, 8, -1, 12, 0, -7, 3] ✅
 console.log(personnes[0]);
+const equipe = [
+  { nom: "Clara", role: "dev", experience: 3 },
+  { nom: "Lucas", role: "designer", experience: 1 },
+  { nom: "Emma", role: "dev", experience: 5 },
+  { nom: "Hugo", role: "chef", experience: 8 }
+];
+
+const mesNombres = [5, -3, 12, 0, -7, 8];
+const nombresPositifs = [1, 5, 12, 3, 8];
+
+const contacts = [
+  { nom: "Alice", email: "alice@mail.com", telephone: "0612345678" },
+  { nom: "Bob", email: "", telephone: "0698765432" },
+  { nom: "Charlie", email: "charlie@mail.com", telephone: "0611223344" }
+];
+
+const trouverParNom = (tableau, nom) => tableau.find(element => element.nom === nom);
+
+// Trouver l'index d'une valeur dans un tableau de nombres
+const trouverIndex = (tableau, valeur) => tableau.findIndex(element => element === valeur);
+
+// --- Partie B : Verification ---
+
+// Verifier si un tableau contient au moins un nombre negatif
+const contientNegatif = tableau => tableau.some(n => n < 0);
+
+// Verifier si tous les nombres d'un tableau sont positifs
+const tousPositifs = tableau => tableau.every(n => n > 0);
+
+// Verifier si tous les contacts ont toutes leurs proprietes remplies
+const tousComplets = contacts => contacts.every(
+  c => c.nom !== "" && c.email !== "" && c.telephone !== ""
+);
+
+// --- Partie C : Tri ---
+
+// Trier un tableau de nombres en croissant ou decroissant (sans modifier l'original)
+const trierNombres = (tableau, ordre) => {
+  const copie = [...tableau];
+  if (ordre === "croissant") {
+    return copie.sort((a, b) => a - b);
+  } else {
+    return copie.sort((a, b) => b - a);
+  }
+};
+
+// === Tests ===
+console.log("--- Tests Recherche ---");
+console.log(trouverParNom(equipe, "Emma"));
+// → { nom: "Emma", role: "dev", experience: 5 }
+console.log(trouverParNom(equipe, "Lea"));
+// → undefined
+console.log(trouverIndex(mesNombres, 12));  // → 2
+console.log(trouverIndex(mesNombres, 99));  // → -1
+
+console.log("--- Tests Verification ---");
+console.log(contientNegatif(mesNombres));     // → true
+console.log(contientNegatif(nombresPositifs)); // → false
+console.log(tousPositifs(nombresPositifs));    // → true
+console.log(tousPositifs(mesNombres));         // → false (contient -3, 0, -7)
+console.log(tousComplets(contacts));           // → false (Bob n'a pas d'email)
+
+console.log("--- Tests Tri ---");
+console.log(trierNombres(mesNombres, "croissant"));
+// → [-7, -3, 0, 5, 8, 12]
+console.log(trierNombres(mesNombres, "decroissant"));
+// → [12, 8, 5, 0, -3, -7]
+console.log("Original intact :", mesNombres);
+
+const compterMots = texte => {
+  const nettoye = texte.trim();
+  if (nettoye.length === 0) {
+    return 0;
+  }
+  const morceaux = nettoye.split(" ");
+  let compteur = 0;
+  for (let i = 0; i < morceaux.length; i++) {
+    if (morceaux[i] !== "") {
+      compteur++;
+    }
+  }
+  return compteur;
+};
+
+/**
+ * Met la premiere lettre de chaque mot en majuscule, le reste en minuscules
+ * @param {string} texte — Le texte a capitaliser
+ * @return {string} Le texte avec chaque mot capitalise
+ */
+const capitaliserMots = texte => {
+  const mots = texte.split(" ");
+  const resultat = [];
+  for (let i = 0; i < mots.length; i++) {
+    const mot = mots[i];
+    if (mot.length === 0) {
+      resultat.push(mot);  // Garder les chaines vides (espaces multiples)
+    } else {
+      const premiere = mot[0].toUpperCase();
+      const reste = mot.slice(1).toLowerCase();
+      resultat.push(premiere + reste);
+    }
+  }
+  return resultat.join(" ");
+};
+
+/**
+ * Inverse l'ordre des caracteres d'une chaine
+ * @param {string} texte — La chaine a inverser
+ * @return {string} La chaine inversee
+ */
+const inverserChaine = texte => {
+  const caracteres = texte.split("");   // ["B", "o", "n", "j", "o", "u", "r"]
+  const inverse = [];
+  for (let i = caracteres.length - 1; i >= 0; i--) {
+    inverse.push(caracteres[i]);
+  }
+  return inverse.join("");              // "ruojnoB"
+};
+
+/**
+ * Nettoie un texte : trim, minuscules, espaces multiples → un seul espace
+ * @param {string} texte — Le texte a nettoyer
+ * @return {string} Le texte nettoye
+ */
+const nettoyerTexte = texte => {
+  const morceaux = texte.trim().toLowerCase().split(" ");
+  const motsFiltres = [];
+  for (let i = 0; i < morceaux.length; i++) {
+    if (morceaux[i] !== "") {
+      motsFiltres.push(morceaux[i]);
+    }
+  }
+  return motsFiltres.join(" ");
+};
+
+// === Tests ===
+console.log("--- Tests compterMots ---");
+console.log(compterMots("Bonjour le monde"));       // → 3
+console.log(compterMots("  Un   deux   trois  "));  // → 3
+console.log(compterMots(""));                        // → 0
+console.log(compterMots("Seul"));                    // → 1
+
+console.log("--- Tests capitaliserMots ---");
+console.log(capitaliserMots("bonjour le monde"));     // → "Bonjour Le Monde"
+console.log(capitaliserMots("jean-pierre DUPONT"));   // → "Jean-pierre Dupont"
+console.log(capitaliserMots("javaScript est GENIAL")); // → "Javascript Est Genial"
+
+console.log("--- Tests inverserChaine ---");
+console.log(inverserChaine("Bonjour"));  // → "ruojnoB"
+console.log(inverserChaine("12345"));    // → "54321"
+console.log(inverserChaine("abba"));     // → "abba" (palindrome !)
+
+console.log("--- Tests nettoyerTexte ---");
+console.log(nettoyerTexte("  Bonjour   LE   Monde  "));  // → "bonjour le monde"
+console.log(nettoyerTexte("  HELLO   world  "));          // → "hello world"
+
+// ============================================
+// CARNET DE CONTACTS — TABLEAUX D'OBJETS (Fiche 7)
+// ============================================
+
+// --- Donnees de depart ---
+const contac = [
+  { prenom: "Clara", nom: "Dupont",  telephone: "06 12 34 56 78", email: "clara@email.com",  ville: "Lyon" },
+  { prenom: "Lucas", nom: "Bernard", telephone: "06 98 76 54 32", email: "lucas@email.com",  ville: "Paris" },
+  { prenom: "Emma",  nom: "Leroy",   telephone: "06 11 22 33 44", email: "emma@email.com",   ville: "Lyon" }
+];
+
+// --- Fonction 1 : Ajouter un contact ---
+function ajouterContact(prenom, nom, telephone, email, ville) {
+  const nouveauContact = {
+    prenom: prenom,
+    nom: nom,
+    telephone: telephone,
+    email: email,
+    ville: ville
+  };
+  contacts.push(nouveauContact);
+  console.log(`Contact ajoute : ${prenom} ${nom}`);
+}
+
+// --- Fonction 2 : Afficher la liste des contacts ---
+function afficherContacts() {
+  console.log(`=== CARNET DE CONTACTS (${contacts.length} contacts) ===`);
+  contacts.forEach((contact, index) => {
+    console.log(`${index + 1}. ${contact.prenom} ${contact.nom} — ${contact.ville} — ${contact.telephone}`);
+  });
+  console.log("========================================");
+}
+
+// --- Fonction 3 : Afficher les details d'un contact ---
+function afficherDetailsContact(index) {
+  if (index < 0 || index >= contacts.length) {
+    console.log("Index invalide !");
+    return;
+  }
+  const contact = contacts[index];
+  console.log(`--- Fiche contact n°${index + 1} ---`);
+  console.log(`Prenom : ${contact.prenom}`);
+  console.log(`Nom : ${contact.nom}`);
+  console.log(`Telephone : ${contact.telephone}`);
+  console.log(`Email : ${contact.email}`);
+  console.log(`Ville : ${contact.ville}`);
+  console.log("--------------------------");
+}
+
+// --- Fonction 4 : Compter les contacts par ville ---
+function compterContactsParVille(ville) {
+  let compteur = 0;
+  contacts.forEach(contact => {
+    if (contact.ville === ville) {
+      compteur = compteur + 1;
+    }
+  });
+  console.log(`${compteur} contact(s) a ${ville}`);
+  return compteur;
+}
+
+// === Tests ===
+console.log("--- Tests carnet de contacts ---");
+
+// Test affichage initial
+afficherContacts();
+// → 3 contacts affiches
+
+// Test ajout
+ajouterContact("Hugo", "Martin", "06 55 44 33 22", "hugo@email.com", "Bordeaux");
+afficherContacts();
+// → 4 contacts affiches
+
+// Test details
+afficherDetailsContact(0);
+// → Fiche complete de Clara
+
+// Test comptage par ville
+compterContactsParVille("Lyon");
+// → "2 contact(s) a Lyon"
+compterContactsParVille("Paris");
+// → "1 contact(s) a Paris"
