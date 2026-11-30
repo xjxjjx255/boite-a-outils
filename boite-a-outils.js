@@ -706,3 +706,150 @@ compterContactsParVille("Lyon");
 // → "2 contact(s) a Lyon"
 compterContactsParVille("Paris");
 // → "1 contact(s) a Paris"
+// ============================================
+// FONCTIONS ALGORITHMIQUES (Fiche 9)
+// ============================================
+
+/**
+ * Tri a bulles simplifie
+ * Pseudo-code :
+ *   Copier le tableau
+ *   REPETER (longueur - 1) fois
+ *     POUR i DE 0 A (longueur - 2 - tour)
+ *       SI copie[i] > copie[i+1] → ECHANGER
+ *     FIN POUR
+ *   FIN REPETER
+ *   RENVOYER copie
+ */
+function triBullesSimplifie(tableau) {
+  if (tableau.length <= 1) return [...tableau];
+
+  const copie = [...tableau];
+
+  for (let tour = 0; tour < copie.length - 1; tour++) {
+    for (let i = 0; i < copie.length - 1 - tour; i++) {
+      if (copie[i] > copie[i + 1]) {
+        const temp = copie[i];
+        copie[i] = copie[i + 1];
+        copie[i + 1] = temp;
+      }
+    }
+  }
+
+  return copie;
+}
+
+/**
+ * Recherche du mot le plus long dans une phrase
+ * Pseudo-code :
+ *   Nettoyer la phrase (trim)
+ *   Decouper en mots
+ *   candidat ← premier mot
+ *   POUR CHAQUE mot
+ *     SI mot.length > candidat.length → candidat ← mot
+ *   FIN POUR
+ *   RENVOYER candidat
+ */
+function motLePlusLong(phrase) {
+  const nettoye = phrase.trim();
+  if (nettoye === "") return undefined;
+
+  const mots = nettoye.split(" ").filter(mot => mot !== "");
+  let plusLong = mots[0];
+
+  for (const mot of mots) {
+    if (mot.length > plusLong.length) {
+      plusLong = mot;
+    }
+  }
+
+  return plusLong;
+}
+
+/**
+ * Statistiques sur une collection (min, max, moyenne)
+ * Pseudo-code :
+ *   SI collection vide → RENVOYER null
+ *   min ← premiere valeur
+ *   max ← premiere valeur
+ *   somme ← 0
+ *   POUR CHAQUE objet
+ *     valeur ← objet[propriete]
+ *     SI valeur < min → min ← valeur
+ *     SI valeur > max → max ← valeur
+ *     somme ← somme + valeur
+ *   FIN POUR
+ *   moyenne ← somme / nombre d'elements
+ *   RENVOYER { min, max, moyenne }
+ */
+function statistiquesCollection(collection, propriete) {
+  if (collection.length === 0) return null;
+
+  let min = collection[0][propriete];
+  let max = collection[0][propriete];
+  let somme = 0;
+
+  for (const objet of collection) {
+    const valeur = objet[propriete];
+    if (valeur < min) {
+      min = valeur;
+    }
+    if (valeur > max) {
+      max = valeur;
+    }
+    somme = somme + valeur;
+  }
+
+  const moyenne = Math.round((somme / collection.length) * 10) / 10;
+
+  return { min, max, moyenne };
+}
+
+/**
+ * Suppression des doublons
+ * Pseudo-code :
+ *   resultat ← tableau vide
+ *   POUR CHAQUE element
+ *     SI element N'EST PAS dans resultat
+ *       AJOUTER element a resultat
+ *     FIN SI
+ *   FIN POUR
+ *   RENVOYER resultat
+ */
+function supprimerDoublons(tableau) {
+  const resultat = [];
+
+  for (const element of tableau) {
+    if (!resultat.includes(element)) {
+      resultat.push(element);
+    }
+  }
+
+  return resultat;
+}
+
+// === Tests ===
+console.log("--- Tests triBullesSimplifie ---");
+console.log(triBullesSimplifie([5, 3, 8, 1, 9]));   // → [1, 3, 5, 8, 9]
+console.log(triBullesSimplifie([10, -3, 7, 0]));      // → [-3, 0, 7, 10]
+console.log(triBullesSimplifie([]));                   // → []
+
+console.log("--- Tests motLePlusLong ---");
+console.log(motLePlusLong("Le chat mange une souris"));    // → "souris"
+console.log(motLePlusLong("JavaScript est formidable"));   // → "JavaScript" (10 lettres, à égalité avec "formidable" : le premier trouvé est gardé)
+console.log(motLePlusLong("Bonjour"));                     // → "Bonjour"
+
+console.log("--- Tests statistiquesCollection ---");
+const eleves = [
+  { nom: "Clara", note: 16 },
+  { nom: "Lucas", note: 12 },
+  { nom: "Emma", note: 18 }
+];
+console.log(statistiquesCollection(eleves, "note"));
+// → { min: 12, max: 18, moyenne: 15.3 }
+console.log(statistiquesCollection([], "note"));  // → null
+
+console.log("--- Tests supprimerDoublons ---");
+console.log(supprimerDoublons([1, 2, 3, 2, 1, 4]));         // → [1, 2, 3, 4]
+console.log(supprimerDoublons(["a", "b", "a", "c", "b"]));  // → ["a", "b", "c"]
+console.log(supprimerDoublons([]));                           // → []
